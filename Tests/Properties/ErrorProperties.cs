@@ -13,7 +13,7 @@ namespace Library_Book_Borrowing_System.Tests.Properties
 {
     public class ErrorProperties
     {
-        // P8 Без винятків - перевірка конструктора
+        // P8 · Без винятків - перевірка конструктора
         [Property(Arbitrary = new[] { typeof(LibraryArbitraries) })]
         public FsCheck.Property Creating_book_with_less_than_one_copy_throws(string isbn, int copies)
         {
@@ -30,7 +30,7 @@ namespace Library_Book_Borrowing_System.Tests.Properties
             return ok.When(applicable);
         }
 
-        // P8 Без винятків - перевірка Book.Borrow
+        // P8 · Без винятків - перевірка Book.Borrow
         [Property(Arbitrary = new[] { typeof(LibraryArbitraries) })]
         public void Borrowing_when_no_copies_available_throws(Book book)
         {
@@ -44,7 +44,7 @@ namespace Library_Book_Borrowing_System.Tests.Properties
                .WithMessage("No copies available");
         }
 
-        // P8 Без винятків - перевірка Book.Return
+        // P8 · Без винятків - перевірка Book.Return
         [Property(Arbitrary = new[] { typeof(LibraryArbitraries) })]
         public void Returning_when_all_copies_already_returned_throws(Book book)
         {
@@ -53,7 +53,7 @@ namespace Library_Book_Borrowing_System.Tests.Properties
                .WithMessage("All copies already returned");
         }
 
-        // P8 Без винятків - перевірка LibraryService.ReturnBook
+        // P8 · Без винятків - перевірка LibraryService.ReturnBook
         [Property(Arbitrary = new[] { typeof(LibraryArbitraries) })]
         public void Returning_book_not_borrowed_by_user_throws(Book book, User user)
         {

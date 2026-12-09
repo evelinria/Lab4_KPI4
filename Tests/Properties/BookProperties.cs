@@ -12,7 +12,7 @@ namespace Library_Book_Borrowing_System.Tests.Properties
 {
     public class BookProperties
     {
-        // P1 Туди й назад
+        // P1 · Туди й назад
         [Property(Arbitrary = new[] { typeof(LibraryArbitraries) })]
         public void Borrow_then_return_on_book_restores_available_copies(Book book)
         {
@@ -24,7 +24,7 @@ namespace Library_Book_Borrowing_System.Tests.Properties
             book.AvailableCopies.Should().Be(initialCopies);
         }
 
-        // P8 Без винятків
+        // P8 · Без винятків
         [Property(Arbitrary = new[] { typeof(LibraryArbitraries) })]
         public void Borrow_with_available_copies_does_not_throw(Book book)
         {

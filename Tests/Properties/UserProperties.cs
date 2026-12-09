@@ -13,7 +13,7 @@ namespace Library_Book_Borrowing_System.Tests.Properties
 {
     public class UserProperties
     {
-        // P1 Туди й назад
+        // P1 · Туди й назад
         [Property(Arbitrary = new[] { typeof(LibraryArbitraries) })]
         public void Service_borrow_and_return_restores_user_and_book_state(Book book, User user)
         {
@@ -35,7 +35,7 @@ namespace Library_Book_Borrowing_System.Tests.Properties
             user.BorrowedIsbns.Should().NotContain(book.Isbn);
         }
 
-        // P4 Різні шляхи
+        // P4 · Різні шляхи
         [Property(Arbitrary = new[] { typeof(LibraryArbitraries) })]
         public FsCheck.Property Borrowing_order_between_two_users_does_not_affect_book(Book book, User user1, User user2)
         {
@@ -44,7 +44,7 @@ namespace Library_Book_Borrowing_System.Tests.Properties
 
             if (applicable)
             {
-                // Шлях 1: user1 -> user2 (незалежні копії)
+                //шлях 1: user1 -> user2
                 var bookPath1 = new Book(book.Isbn, book.Title, book.TotalCopies);
                 var u1_p1 = new User(user1.Name);
                 var u2_p1 = new User(user2.Name);
@@ -57,7 +57,7 @@ namespace Library_Book_Borrowing_System.Tests.Properties
                 service1.BorrowBook(u1_p1.Id, bookPath1.Isbn);
                 service1.BorrowBook(u2_p1.Id, bookPath1.Isbn);
 
-                // Шлях 2: user2 -> user1 (незалежні копії)
+                //шлях 2: user2 -> user1
                 var bookPath2 = new Book(book.Isbn, book.Title, book.TotalCopies);
                 var u1_p2 = new User(user1.Name);
                 var u2_p2 = new User(user2.Name);
@@ -70,17 +70,21 @@ namespace Library_Book_Borrowing_System.Tests.Properties
                 service2.BorrowBook(u2_p2.Id, bookPath2.Isbn);
                 service2.BorrowBook(u1_p2.Id, bookPath2.Isbn);
 
-                ok = bookPath1.AvailableCopies == bookPath2.AvailableCopies;
+                ok = bookPath1.AvailableCopies == bookPath2.AvailableCopies
+                    && u1_p1.BorrowedIsbns.Contains(book.Isbn)
+                    && u2_p1.BorrowedIsbns.Contains(book.Isbn)
+                    && u1_p2.BorrowedIsbns.Contains(book.Isbn)
+                    && u2_p2.BorrowedIsbns.Contains(book.Isbn);
             }
 
             return ok.When(applicable);
         }
 
-        // P5 Оракул
+        // P5 · Оракул
         [Property(Arbitrary = new[] { typeof(LibraryArbitraries) })]
         public void Service_borrow_matches_direct_book_borrow(Book book, User user)
         {
-            // Виконання через сервіс
+            //виконання через сервіс
             var bookViaService = new Book(book.Isbn, book.Title, book.TotalCopies);
             var repo = new InMemoryLibraryRepository();
             var service = new LibraryService(repo);
@@ -89,7 +93,7 @@ namespace Library_Book_Borrowing_System.Tests.Properties
 
             service.BorrowBook(user.Id, bookViaService.Isbn);
 
-            // Еталон (оракул): прямий виклик методу домену
+            //оракул - прямий виклик методу домену
             var bookDirect = new Book(book.Isbn, book.Title, book.TotalCopies);
             bookDirect.Borrow();
 
