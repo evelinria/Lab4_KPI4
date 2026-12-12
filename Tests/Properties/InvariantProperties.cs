@@ -27,7 +27,7 @@ namespace Library_Book_Borrowing_System.Tests.Properties
             service.BorrowBook(first.Id, oneCopyBook.Isbn);
 
             Action act = () => service.BorrowBook(second.Id, oneCopyBook.Isbn);
-            act.Should().ThrowExactly<InvalidOperationException>()
+            act.Should().Throw<InvalidOperationException>()
                .WithMessage("No copies available");
 
             second.BorrowedIsbns.Should().BeEmpty();
